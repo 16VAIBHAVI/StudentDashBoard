@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="54b498f3-0b83-4e30-bb2d-4e24cde380ce" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/StudentDashBoard.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-    </list>
+    <list default="true" id="54b498f3-0b83-4e30-bb2d-4e24cde380ce" name="Changes" comment="intial commit" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -19,6 +12,65 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000581449783965" />
+      <entry key="MS500" value="1.156370363149403" />
+      <entry key="S2" value="2.014362503182629" />
+      <entry key="S5" value="2.7902504685568053" />
+      <entry key="S10" value="3.2758491043884863" />
+      <entry key="S30" value="3.724022691676729" />
+      <entry key="S60" value="3.8570439867226556" />
+      <entry key="M2" value="3.927225561895016" />
+      <entry key="M5" value="3.9705717970471954" />
+      <entry key="M10" value="3.985232207422534" />
+      <entry key="M15" value="3.9901428272155006" />
+      <entry key="M30" value="3.995065413101968" />
+      <entry key="H1" value="3.997531204237918" />
+      <entry key="H2" value="3.9987652262669933" />
+      <entry key="H4" value="3.9993825191362693" />
+      <entry key="D1" value="3.999897073464634" />
+      <entry key="W1" value="3.999985295889406" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9593202835911998" />
+      <entry key="MS500" value="1.1465655929756342" />
+      <entry key="S2" value="2.007699302420426" />
+      <entry key="S5" value="2.785882775131295" />
+      <entry key="S10" value="3.2731634404367473" />
+      <entry key="S30" value="3.722979340217423" />
+      <entry key="S60" value="3.856500808769621" />
+      <entry key="M2" value="3.9269483401719385" />
+      <entry key="M5" value="3.9704595220011414" />
+      <entry key="M10" value="3.985175835896709" />
+      <entry key="M15" value="3.990105193977143" />
+      <entry key="M30" value="3.995046570316847" />
+      <entry key="H1" value="3.9975217762934667" />
+      <entry key="H2" value="3.998760510655492" />
+      <entry key="H4" value="3.9993801609205373" />
+      <entry key="D1" value="3.9998966803717235" />
+      <entry key="W1" value="3.999985239731881" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 7,
@@ -58,11 +110,24 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1796282365018</updated>
-      <workItem from="1796282366041" duration="324000" />
+      <workItem from="1796282366041" duration="487000" />
     </task>
+    <task id="LOCAL-00001" summary="intial commit">
+      <option name="closed" value="true" />
+      <created>1796286341660</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796286341660</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="intial commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="intial commit" />
   </component>
 </project>
