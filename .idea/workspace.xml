@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="54b498f3-0b83-4e30-bb2d-4e24cde380ce" name="Changes" comment="initial commit">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,6 +16,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;16VAIBHAVI&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/16VAIBHAVI/StudentDashBoard.git&quot;,
+    &quot;accountId&quot;: &quot;89d70c4a-0113-4765-aff1-333e41c4f610&quot;
+  }
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.5433990253505812" />
@@ -118,6 +131,8 @@
       <workItem from="1796286610134" duration="540000" />
       <workItem from="1796287161693" duration="31000" />
       <workItem from="1796293611580" duration="16000" />
+      <workItem from="1796312497010" duration="303000" />
+      <workItem from="1796829549394" duration="25000" />
     </task>
     <task id="LOCAL-00001" summary="intial commit">
       <option name="closed" value="true" />
