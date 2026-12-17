@@ -1,5 +1,13 @@
 from dataclasses import dataclass, asdict
 from datetime import datetime
+import csv
+import json
+import pandas as pd
+
+
+# File names
+JSON_FILE = "students.json"
+CSV_FILE = "students.csv"
 
 
 # Lambda function
@@ -53,10 +61,53 @@ def get_status(total):
 
     if total >= 9:
         return "Good Study Schedule"
+
     elif total >= 5:
         return "Moderate Study Schedule"
+
     else:
         return "Increase Study Hours"
+
+
+# Function to save student records in JSON
+def save_json(students):
+
+    try:
+        student_data = [asdict(student) for student in students]
+
+        with open(JSON_FILE, "w") as file:
+            json.dump(student_data, file, indent=4)
+
+        print("Student records saved in JSON successfully!")
+
+    except OSError as error:
+        print("Error saving JSON file:", error)
+
+
+# Function to load student records from JSON
+def load_json():
+
+    try:
+        with open(JSON_FILE, "r") as file:
+            student_data = json.load(file)
+
+        students = []
+
+        for record in student_data:
+            student = Student(**record)
+            students.append(student)
+
+        print("Student records loaded successfully!")
+
+        return students
+
+    except FileNotFoundError:
+        print("No existing JSON file found. Starting new records.")
+        return []
+
+    except (json.JSONDecodeError, TypeError, KeyError) as error:
+        print("Error reading JSON file:", error)
+        return []
 
 
 # Function to add student
@@ -88,6 +139,7 @@ def add_student(students):
 
             if n > 0:
                 break
+
             print("Enter at least one subject.")
 
         except ValueError:
@@ -124,6 +176,8 @@ def add_student(students):
     )
 
     students.append(student)
+
+    save_json(students)
 
     print("\nStudent record added successfully!")
 
@@ -200,6 +254,8 @@ def update_student(students):
 
             student.study_date = get_date()
 
+            save_json(students)
+
             print("\nStudent record updated successfully!")
             return
 
@@ -216,6 +272,8 @@ def delete_student(students):
         if student.student_id == student_id:
 
             students.remove(student)
+
+            save_json(students)
 
             print("Student record deleted successfully!")
             return
@@ -266,14 +324,106 @@ def good_students(students):
     if result:
         for name in result:
             print(name)
+
     else:
         print("No students found.")
+
+
+# Function to export student records to CSV
+def export_csv(students):
+
+    if not students:
+        print("No student records available to export.")
+        return
+
+    try:
+        with open(CSV_FILE, "w", newline="") as file:
+
+            fieldnames = [
+                "Student_ID",
+                "Name",
+                "Subjects",
+                "Study_Date",
+                "Total_Hours",
+                "Average_Hours",
+                "Status"
+            ]
+
+            writer = csv.DictWriter(file, fieldnames=fieldnames)
+
+            writer.writeheader()
+
+            for student in students:
+
+                record = {
+                    "Student_ID": student.student_id,
+                    "Name": student.name,
+                    "Subjects": json.dumps(student.subjects),
+                    "Study_Date": student.study_date,
+                    "Total_Hours": student.total_hours,
+                    "Average_Hours": student.average_hours,
+                    "Status": student.status
+                }
+
+                writer.writerow(record)
+
+        print("Student dataset exported to CSV successfully!")
+
+    except OSError as error:
+        print("Error exporting CSV file:", error)
+
+
+# Function to read and display CSV using Pandas
+def view_csv_dataset():
+
+    try:
+        df = pd.read_csv(CSV_FILE)
+
+        print("\n--- STUDENT DATASET FROM CSV ---")
+        print(df)
+
+        print("\nDataset Information:")
+        print("Total Records:", len(df))
+        print("Total Columns:", len(df.columns))
+
+        print("\nColumn Names:")
+        print(df.columns.tolist())
+
+    except FileNotFoundError:
+        print("CSV file not found. Export the dataset first.")
+
+    except (pd.errors.EmptyDataError, pd.errors.ParserError) as error:
+        print("Error reading CSV file:", error)
+
+
+# Function to read and display JSON using Pandas
+def view_json_dataset():
+
+    try:
+        df = pd.read_json(JSON_FILE)
+
+        print("\n--- STUDENT DATASET FROM JSON ---")
+        print(df)
+
+        print("\nDataset Information:")
+        print("Total Records:", len(df))
+        print("Total Columns:", len(df.columns))
+
+        print("\nColumn Names:")
+        print(df.columns.tolist())
+
+    except FileNotFoundError:
+        print("JSON file not found.")
+
+    except (ValueError, TypeError) as error:
+        print("Error reading JSON file:", error)
 
 
 # Main function
 def main():
 
-    students = []
+    # Load previous student records
+    students = load_json()
 
     while True:
 
@@ -289,7 +439,10 @@ def main():
         print("5. Delete Student Record")
         print("6. Display Class Summary")
         print("7. Display Students with Good Study Schedule")
-        print("8. Exit")
+        print("8. Export Student Dataset to CSV")
+        print("9. View CSV Dataset using Pandas")
+        print("10. View JSON Dataset using Pandas")
+        print("11. Exit")
 
         choice = input("\nEnter your choice: ").strip()
 
@@ -315,11 +468,20 @@ def main():
             good_students(students)
 
         elif choice == "8":
+            export_csv(students)
+
+        elif choice == "9":
+            view_csv_dataset()
+
+        elif choice == "10":
+            view_json_dataset()
+
+        elif choice == "11":
             print("\nThank you for using StudentDashBoard!")
             break
 
         else:
-            print("Invalid choice! Please select 1 to 8.")
+            print("Invalid choice! Please select 1 to 11.")
 
 
 # Program execution
